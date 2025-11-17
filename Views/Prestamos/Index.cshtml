@@ -1,0 +1,69 @@
+﻿@model IEnumerable<SistemaInventario.Models.Prestamos>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.fecha_prestamo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.fecha_devolucion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.estado_prestamo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ubicacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.observaciones)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Dispositivos.nombre_dispositivo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Usuarios.dni)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.fecha_prestamo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.fecha_devolucion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.estado_prestamo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ubicacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.observaciones)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Dispositivos.nombre_dispositivo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Usuarios.dni)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.id_prestamo }) |
+            @Html.ActionLink("Details", "Details", new { id=item.id_prestamo }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.id_prestamo })
+        </td>
+    </tr>
+}
+
+</table>

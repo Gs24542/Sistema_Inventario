@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="GestionInventarioModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Categorias">
+    <Key>
+      <PropertyRef Name="id_categoria" />
+    </Key>
+    <Property Name="id_categoria" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="nombre_categoria" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Dispositivos" Relationship="Self.FK_Dispositivo_Categoria" FromRole="Categorias" ToRole="Dispositivos" />
+  </EntityType>
+  <EntityType Name="Dispositivos">
+    <Key>
+      <PropertyRef Name="id_dispositivo" />
+    </Key>
+    <Property Name="id_dispositivo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_categoria" Type="Int32" Nullable="false" />
+    <Property Name="nombre_dispositivo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="codigo_interno" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="estado" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ubicacion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="fecha_alta" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Categorias" Relationship="Self.FK_Dispositivo_Categoria" FromRole="Dispositivos" ToRole="Categorias" />
+    <NavigationProperty Name="Prestamos" Relationship="Self.FK_Prestamo_Dispositivo" FromRole="Dispositivos" ToRole="Prestamos" />
+  </EntityType>
+  <EntityType Name="Prestamos">
+    <Key>
+      <PropertyRef Name="id_prestamo" />
+    </Key>
+    <Property Name="id_prestamo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="id_usuario" Type="Int32" Nullable="false" />
+    <Property Name="id_dispositivo" Type="Int32" Nullable="false" />
+    <Property Name="fecha_prestamo" Type="DateTime" Precision="3" />
+    <Property Name="fecha_devolucion" Type="DateTime" Precision="3" />
+    <Property Name="estado_prestamo" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="ubicacion" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="observaciones" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Dispositivos" Relationship="Self.FK_Prestamo_Dispositivo" FromRole="Prestamos" ToRole="Dispositivos" />
+    <NavigationProperty Name="Usuarios" Relationship="Self.FK_Prestamo_Usuario" FromRole="Prestamos" ToRole="Usuarios" />
+  </EntityType>
+  <EntityType Name="Usuarios">
+    <Key>
+      <PropertyRef Name="id_usuario" />
+    </Key>
+    <Property Name="id_usuario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="dni" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="curso" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="rol" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="password_hash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="fecha_registro" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Prestamos" Relationship="Self.FK_Prestamo_Usuario" FromRole="Usuarios" ToRole="Prestamos" />
+  </EntityType>
+  <Association Name="FK_Dispositivo_Categoria">
+    <End Role="Categorias" Type="Self.Categorias" Multiplicity="1" />
+    <End Role="Dispositivos" Type="Self.Dispositivos" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Categorias">
+        <PropertyRef Name="id_categoria" />
+      </Principal>
+      <Dependent Role="Dispositivos">
+        <PropertyRef Name="id_categoria" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Prestamo_Dispositivo">
+    <End Role="Dispositivos" Type="Self.Dispositivos" Multiplicity="1" />
+    <End Role="Prestamos" Type="Self.Prestamos" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Dispositivos">
+        <PropertyRef Name="id_dispositivo" />
+      </Principal>
+      <Dependent Role="Prestamos">
+        <PropertyRef Name="id_dispositivo" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Prestamo_Usuario">
+    <End Role="Usuarios" Type="Self.Usuarios" Multiplicity="1" />
+    <End Role="Prestamos" Type="Self.Prestamos" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Usuarios">
+        <PropertyRef Name="id_usuario" />
+      </Principal>
+      <Dependent Role="Prestamos">
+        <PropertyRef Name="id_usuario" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="GestionInventarioEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Categorias" EntityType="Self.Categorias" />
+    <EntitySet Name="Dispositivos" EntityType="Self.Dispositivos" />
+    <EntitySet Name="Prestamos" EntityType="Self.Prestamos" />
+    <EntitySet Name="Usuarios" EntityType="Self.Usuarios" />
+    <AssociationSet Name="FK_Dispositivo_Categoria" Association="Self.FK_Dispositivo_Categoria">
+      <End Role="Categorias" EntitySet="Categorias" />
+      <End Role="Dispositivos" EntitySet="Dispositivos" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Prestamo_Dispositivo" Association="Self.FK_Prestamo_Dispositivo">
+      <End Role="Dispositivos" EntitySet="Dispositivos" />
+      <End Role="Prestamos" EntitySet="Prestamos" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Prestamo_Usuario" Association="Self.FK_Prestamo_Usuario">
+      <End Role="Usuarios" EntitySet="Usuarios" />
+      <End Role="Prestamos" EntitySet="Prestamos" />
+    </AssociationSet>
+    <FunctionImport Name="sp_LoginUsuario" ReturnType="Collection(GestionInventarioModel.sp_LoginUsuario_Result)">
+      <Parameter Name="DNI" Mode="In" Type="String" />
+      <Parameter Name="password_hash" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_PrestamosActivos" ReturnType="Collection(GestionInventarioModel.sp_PrestamosActivos_Result)" />
+    <FunctionImport Name="sp_RegistrarUsuario">
+      <Parameter Name="DNI" Mode="In" Type="String" />
+      <Parameter Name="Nombre" Mode="In" Type="String" />
+      <Parameter Name="Telefono" Mode="In" Type="String" />
+      <Parameter Name="Curso" Mode="In" Type="String" />
+      <Parameter Name="email" Mode="In" Type="String" />
+      <Parameter Name="password_hash" Mode="In" Type="String" />
+      <Parameter Name="Rol" Mode="In" Type="String" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="sp_LoginUsuario_Result">
+    <Property Type="Int32" Name="id_usuario" Nullable="false" />
+    <Property Type="String" Name="dni" Nullable="false" MaxLength="15" />
+    <Property Type="String" Name="nombre" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="telefono" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="curso" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="rol" Nullable="false" MaxLength="20" />
+    <Property Type="String" Name="email" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="password_hash" Nullable="false" MaxLength="255" />
+    <Property Type="DateTime" Name="fecha_registro" Nullable="true" Precision="23" />
+  </ComplexType>
+  <ComplexType Name="sp_PrestamosActivos_Result">
+    <Property Type="Int32" Name="id_prestamo" Nullable="false" />
+    <Property Type="String" Name="nombre_usuario" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="nombre_dispositivo" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="nombre_categoria" Nullable="false" MaxLength="100" />
+    <Property Type="DateTime" Name="fecha_prestamo" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="fecha_devolucion" Nullable="true" Precision="23" />
+    <Property Type="String" Name="estado_prestamo" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="observaciones" Nullable="true" MaxLength="Max" />
+  </ComplexType>
+</Schema>
